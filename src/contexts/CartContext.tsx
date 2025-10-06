@@ -6,7 +6,9 @@ export interface ProductCart extends Product {
 }
 
 interface CartContextProps {
-    cart: Product[]
+    cart: ProductCart[]
+    cartIsOpen: boolean
+    setCartIsOpen: React.Dispatch<React.SetStateAction<boolean>>
     addProductIntoCart: (product: Product) => void
     removeProductFromCart: (product: ProductCart) => void
     productCartIncrement: (product: ProductCart) => void
@@ -23,6 +25,7 @@ const localStorageKey = "@SyntaxWear:cart"
 
 export function CartProvider({ children }: CartProviderProps) {
     const [cart, setCart] = useState<ProductCart[]>([])
+    const [cartIsOpen, setCartIsOpen] = useState<boolean>(false)
 
     useEffect(() => {
         if (cart.length === 0) return
@@ -62,6 +65,7 @@ export function CartProvider({ children }: CartProviderProps) {
 
 
             setCart(newCart)
+            setCartIsOpen(true)
 
             return
         }
@@ -70,6 +74,7 @@ export function CartProvider({ children }: CartProviderProps) {
         const newCart = [...cart, newProduct]
 
         setCart(newCart)
+        setCartIsOpen(true)
     }
 
     function removeProductFromCart(product: ProductCart) {
@@ -120,6 +125,8 @@ export function CartProvider({ children }: CartProviderProps) {
         <CartContext.Provider
             value={{
                 cart,
+                cartIsOpen,
+                setCartIsOpen,
                 addProductIntoCart,
                 removeProductFromCart,
                 productCartIncrement,

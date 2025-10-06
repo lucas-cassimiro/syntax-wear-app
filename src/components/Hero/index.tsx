@@ -4,7 +4,7 @@ import Banner from '/assets/banner.jpg'
 
 export const Hero = () => {
     return (
-        <section className="container relative w-full h-[500px] rounded-[20px] flex flex-col justify-between overflow-hidden ">
+        <section className="container relative w-full h-[500px] rounded-[20px] flex flex-col justify-between overflow-hidden mb-10">
             <img
                 src={Banner}
                 alt="Banner principal"
@@ -17,7 +17,8 @@ export const Hero = () => {
                 <Header />
             </div>
 
-            <div className="relative z-10 w-full flex justify-end">
+            {/* Centraliza automaticamente em telas menores */}
+            <div className="relative w-full flex justify-end md:justify-center items-center">
                 <HeroContent />
             </div>
         </section>

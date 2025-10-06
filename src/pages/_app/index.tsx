@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Gallery } from '../components/Gallery'
+import { Gallery } from '../../components/Gallery'
+import CategoryCards from '../../components/CategoryCards'
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/_app/')({
     component: Home,
     head: () => ({
         meta: [
@@ -15,6 +16,7 @@ export const Route = createFileRoute('/')({
 function Home() {
     return (
         <div>
+            <CategoryCards />
             <Gallery />
         </div>
     )

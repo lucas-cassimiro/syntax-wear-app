@@ -1,7 +1,5 @@
 import React from 'react'
 import { HeadContent, Outlet, createRootRoute } from '@tanstack/react-router'
-// import { Header } from '../components/Header'
-import { Hero } from '../components/Hero'
 
 export const Route = createRootRoute({
     component: RootComponent,
@@ -12,12 +10,9 @@ function RootComponent() {
         <React.Fragment>
             <HeadContent />
 
-            <div>
-                <Hero />
-                <main>
-                    <Outlet />
-                </main>
-            </div>
+            <main>
+                <Outlet />
+            </main>
         </React.Fragment>
     )
 }
